@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T01:26:29Z",
+  "generated_at": "2026-12-29T08:24:17Z",
   "min_client": "0.1.0",
   "backends": [
     {
@@ -533,8 +533,8 @@
       "id": "qwen_tts",
       "backend_id": "app.super-voice.qwen-tts",
       "source": "github.com/super-libre/super-voice-qwen-tts",
-      "version": "0.1.0",
-      "tag": "v0.1.0",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "name": "Qwen TTS",
       "description": "Qwen local text-to-speech, 24 kHz, 10 languages. Serves the Qwen3-TTS checkpoints: nine preset voices, or a voice built from a description.",
       "license": "GPL-3.0-only",
@@ -615,10 +615,16 @@
           "type": "string"
         },
         {
+          "name": "speaking_style",
+          "label": "How the voice speaks",
+          "type": "string",
+          "default": "Speak in a clear voice at a medium pace, friendly and even, like telling a colleague something in passing. No strong emotion."
+        },
+        {
           "name": "temperature",
           "label": "Temperature",
           "type": "float",
-          "default": 0.9
+          "default": 0.7
         }
       ],
       "assets": {
@@ -627,17 +633,17 @@
             "target": "x86_64-unknown-linux-gnu",
             "accel": "cuda",
             "cuda_major": 12,
-            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/qwen-x86_64-unknown-linux-gnu-cuda12.tar.gz",
-            "size": 56236208,
-            "sha256": "3ff0bc61e9ed6e9df03b46969be6e2ae298e110c6e3ca0560d9352d957af8be7"
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-x86_64-unknown-linux-gnu-cuda12.tar.gz",
+            "size": 64070831,
+            "sha256": "df3e509578bb0d11ed6dff22bdec4e835e6197386f523fba620be9894e186aa5"
           },
           {
             "target": "x86_64-unknown-linux-gnu",
             "accel": "cuda",
             "cuda_major": 13,
-            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/qwen-x86_64-unknown-linux-gnu-cuda13.tar.gz",
-            "size": 56236404,
-            "sha256": "a9ebe043e680da2a4392806f4d0c75179f886c8b45ffb1bcfb51aab1013b2472"
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-x86_64-unknown-linux-gnu-cuda13.tar.gz",
+            "size": 64066324,
+            "sha256": "5b4460008ed5ef7dad5c0f3524f48c2807f447c59ab32f85e5b6b90c9dcd5567"
           },
           {
             "target": "x86_64-unknown-linux-gnu",
@@ -652,31 +658,47 @@
               "gfx1200",
               "gfx1201"
             ],
-            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/qwen-x86_64-unknown-linux-gnu-rocm.tar.gz",
-            "size": 64421810,
-            "sha256": "1c54206823451f29190629bfcf8e83299ba38834a7a8bde6155471ba0e2e01b1"
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-x86_64-unknown-linux-gnu-rocm.tar.gz",
+            "size": 72039478,
+            "sha256": "66bdd2d8a3b76ded6cf69d6c95484f7b2ec0ece44bc9f061beee4400124a910f"
           },
           {
             "target": "x86_64-unknown-linux-gnu",
             "accel": "vulkan",
             "vulkan_api": "1.2",
-            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/qwen-x86_64-unknown-linux-gnu-vulkan.tar.gz",
-            "size": 32929570,
-            "sha256": "e9869307ec2a593e2bdf63e542da6d2863cb8b2978066be3c4ddd3738d80bd17"
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-x86_64-unknown-linux-gnu-vulkan.tar.gz",
+            "size": 40335229,
+            "sha256": "5676b7c32f8626c3b50fbbf7cc914976497cc257b287c6d03bd69338bc12ae73"
+          },
+          {
+            "target": "aarch64-unknown-linux-gnu",
+            "accel": "vulkan",
+            "vulkan_api": "1.2",
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-aarch64-unknown-linux-gnu-vulkan.tar.gz",
+            "size": 45976796,
+            "sha256": "3159bdd64490af07a2993bc079d15143c70cd6046a3b861580ae1c53f92011ff"
           },
           {
             "target": "aarch64-apple-darwin",
             "accel": "metal",
-            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/qwen-aarch64-apple-darwin-metal.tar.gz",
-            "size": 27666460,
-            "sha256": "cd8b33d4f5a461790ea38ad5cf08534aee6b61d1534264eb0f5825e4551b55a4"
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-aarch64-apple-darwin-metal.tar.gz",
+            "size": 31559875,
+            "sha256": "99115486ca63bda75c14c1898355ab95ae40e767378533834f50eec11f229e13"
+          },
+          {
+            "target": "x86_64-pc-windows-msvc",
+            "accel": "vulkan",
+            "vulkan_api": "1.2",
+            "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/qwen-x86_64-pc-windows-msvc-vulkan.tar.gz",
+            "size": 33446383,
+            "sha256": "8519c717ea0863760d1dd1886028ac998492f1b70f590d85ec6ee9568b370361"
           }
         ]
       },
       "manifest": {
-        "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.1.0/backend.toml",
-        "size": 26432,
-        "sha256": "8df34164a58faa04ffa78c526746062768f4c97af032d01dc207f4a4a6a02204"
+        "url": "https://github.com/super-libre/super-voice-qwen-tts/releases/download/v0.2.0/backend.toml",
+        "size": 31393,
+        "sha256": "a3d2fb770e728514d298217a45ce44374500fcc1c251068c2b543f80de10f410"
       }
     },
     {
